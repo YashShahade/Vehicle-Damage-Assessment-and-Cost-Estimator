@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 Accident Damage Detection and Repair Cost Estimation
 
 [Accident Damage Detection and Repair Cost Estimation](https://github.com/user-attachments/assets/5b6b8a1d-cb9c-4b57-87a5-dc80ceeb955e)
@@ -111,3 +112,6 @@ The detected parts are highlighted in the image, and the system estimates repair
   ```bash
   python app.py
   ```
+=======
+# Vehicle-Damage-Assessment-and-Cost-Estimator
+>>>>>>> a5cb73ab671dfa284ba811bd7688e94a017a68d1
