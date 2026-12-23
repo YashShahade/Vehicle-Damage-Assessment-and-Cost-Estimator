@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoInspect AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+:root {
+  --bg: #000;
+  --accent: #fff;
+  --panel: #0a0a0a;
+  --border: rgba(255,255,255,0.1);
+  --muted: #888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--accent);
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  width: 100%;
+  padding: 25px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.nav-center {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-center a {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-center a:hover {
+  color: #fff;
+}
+
+.login-btn {
+  background: #fff;
+  color: #000;
+  padding: 8px 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  opacity: 0.85;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+  padding: 120px 20px 20px; /* 👈 FIX HERE */
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 0.9;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  display: block;
+  font-weight: 300;
+  color: #444;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 550px;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+/* CTA */
+.cta {
+  margin-bottom: 20px;
+}
+
+.cta a {
+  padding: 14px 32px;
+  margin: 10px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.primary {
+  background: #fff;
+  color: #000;
+}
+
+.secondary {
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+/* FLOW */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 900px;
+}
+
+.step {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.step:hover {
+  transform: translateY(-8px);
+  border-color: #fff;
+}
+
+.step h3 {
+  font-size: 0.7rem;
+  color: #555;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.step p {
+  font-size: 0.9rem;
+}
+
+/* FOOTER */
+footer {
+  padding: 60px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  font-size: 0.65rem;
+  color: #333;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-center { display: none; }
+  .flow { grid-template-columns: 1fr; }
+  nav { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">AutoInspect AI</div>
+
+  <div class="nav-center">
+    <a href="/">HOME</a>
+    <a href="/about">ABOUT</a>
+    <a href="/documentation">DOCUMENTATION</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="/login" class="login-btn">START INSPECTION</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 id="title">
+    Accident to Estimate
+    <span>In Seconds.</span>
+  </h1>
+
+  <p id="tagline">
+    Upload a vehicle image. AI detects damage, identifies parts,
+    and generates repair cost instantly.
+  </p>
+
+  <div class="cta">
+    <a href="/login" class="primary">Start Inspection</a>
+    <a href="/signup" class="secondary">Create Account</a>
+  </div>
+
+  <!-- FLOW -->
+  <div class="flow">
+    <div class="step">
+      <h3>01 / INPUT</h3>
+      <p>Upload vehicle image</p>
+    </div>
+    <div class="step">
+      <h3>02 / ANALYSIS</h3>
+      <p>AI detects damaged parts</p>
+    </div>
+    <div class="step">
+      <h3>03 / OUTPUT</h3>
+      <p>Instant repair estimate</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 AUTOINSPECT AI — DAMAGE DETECTION SYSTEM
+</footer>
+
+<script>
+gsap.from("#title", { opacity: 0, y: 80, duration: 1.2, ease: "power4.out" });
+gsap.from("#tagline", { opacity: 0, delay: 0.4 });
+gsap.from(".step", { opacity: 0, y: 30, stagger: 0.15, delay: 0.7 });
+</script>
+
+</body>
+</html>

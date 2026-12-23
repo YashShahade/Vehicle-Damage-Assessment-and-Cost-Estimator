@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - AutoInspect AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+:root {
+  --bg:#000;
+  --card:#0a0a0a;
+  --border:rgba(255,255,255,0.1);
+  --text:#fff;
+  --muted:#888;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:#000;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+
+/* HOME BUTTON */
+.home-btn {
+  position:fixed;
+  top:20px;
+  left:20px;
+  color:#aaa;
+  text-decoration:none;
+  font-size:0.8rem;
+}
+.home-btn:hover {color:#fff;}
+
+/* CONTAINER */
+.signup-container {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:40px;
+  border-radius:12px;
+  width:800px;
+  max-width:95%;
+  opacity:0;
+}
+
+/* HEADER */
+.header {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.header h1 {
+  font-size:1.8rem;
+}
+
+.header p {
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+/* FORM GRID */
+.form-row {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.column {
+  flex:1;
+  min-width:250px;
+}
+
+/* INPUT */
+.input-group {
+  margin-bottom:18px;
+}
+
+label {
+  font-size:0.8rem;
+  color:#aaa;
+}
+
+input {
+  width:100%;
+  margin-top:6px;
+  padding:12px;
+  border:1px solid var(--border);
+  background:#000;
+  color:#fff;
+  border-radius:6px;
+}
+
+input:focus {
+  outline:none;
+  border-color:#fff;
+}
+
+/* PASSWORD */
+.password-wrapper {
+  position:relative;
+}
+
+.password-toggle {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#666;
+}
+
+/* BUTTON */
+button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#fff;
+  color:#000;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover {
+  opacity:0.85;
+}
+
+/* LOGIN LINK */
+.login-link {
+  margin-top:20px;
+  text-align:center;
+  font-size:0.85rem;
+  color:#aaa;
+}
+
+.login-link a {
+  color:#fff;
+  text-decoration:none;
+}
+
+.login-link a:hover {
+  text-decoration:underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-row {flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<a href="/" class="home-btn">← HOME</a>
+
+<div class="signup-container" id="box">
+
+  <div class="header">
+    <h1>AutoInspect AI</h1>
+    <p>Create your account to start inspection</p>
+  </div>
+
+  <form action="{{ url_for('signup') }}" method="POST">
+
+    <div class="form-row">
+
+      <div class="column">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="name" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="input-group password-wrapper">
+          <label>Password</label>
+          <input type="password" id="password" name="password" required>
+          <span class="password-toggle"><i class="fas fa-eye"></i></span>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phoneNumber" required>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="input-group">
+          <label>Address</label>
+          <input type="text" name="address" required>
+        </div>
+
+        <div class="input-group">
+          <label>Vehicle ID</label>
+          <input type="text" name="vehicleId" required>
+        </div>
+
+        <div class="input-group">
+          <label>Car Brand</label>
+          <input type="text" name="carBrand" required>
+        </div>
+
+        <div class="input-group">
+          <label>Car Model</label>
+          <input type="text" name="carModel" required>
+        </div>
+      </div>
+
+    </div>
+
+    <button type="submit">Create Account</button>
+
+  </form>
+
+  <div class="login-link">
+    Already have an account? <a href="/login">Login</a>
+  </div>
+
+</div>
+
+<script>
+gsap.to("#box",{opacity:1,y:-10,duration:0.8});
+
+/* Password toggle */
+const toggle = document.querySelector(".password-toggle i");
+const input = document.getElementById("password");
+
+toggle.addEventListener("click", ()=>{
+  if(input.type==="password"){
+    input.type="text";
+    toggle.classList.replace("fa-eye","fa-eye-slash");
+  } else {
+    input.type="password";
+    toggle.classList.replace("fa-eye-slash","fa-eye");
+  }
+});
+</script>
+
+</body>
+</html>
